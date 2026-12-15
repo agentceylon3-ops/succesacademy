@@ -1,0 +1,2009 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Success Academy - ගණේමුල්ල</title>
+
+  <!-- Google Fonts (Sinhala + English) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800&family=Poppins:wght@500;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #0b0b0b;
+      color: #ffffff;
+      font-family: 'Poppins', 'Noto Sans Sinhala', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Hero Section */
+    .sa-hero-wrapper {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px 20px;
+      overflow: hidden;
+      /* මෙතන ඔයාගේ Background Photo එකේ link එක හෝ file path එක දාන්න */
+      background-image: url('hero.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    /* Photo එක උඩින් Text හොඳට පේන්න දාන Dark Overlay එක */
+    .sa-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(10, 10, 10, 0.72) 0%,
+        rgba(10, 10, 10, 0.85) 60%,
+        rgba(10, 10, 10, 0.96) 100%
+      );
+      z-index: 1;
+    }
+
+    /* Content Container */
+    .sa-hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 520px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Location Badge (Ganemulla) */
+    .sa-hero-location {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 107, 0, 0.16);
+      border: 1px solid rgba(255, 107, 0, 0.55);
+      color: #ff8c38;
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      margin-bottom: 18px;
+      backdrop-filter: blur(6px);
+      opacity: 0;
+      animation: saFadeUp 0.8s ease-out 0.1s forwards;
+    }
+
+    .sa-hero-location svg {
+      width: 16px;
+      height: 16px;
+      fill: #ff6b00;
+    }
+
+    /* Academy Name */
+    .sa-hero-title {
+      margin-bottom: 14px;
+      font-size: clamp(2.3rem, 7vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.15;
+      color: #ffffff;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: 0;
+      animation: saFadeUp 0.8s ease-out 0.3s forwards;
+    }
+
+    .sa-hero-title span {
+      color: #ff6b00;
+     
+    }
+
+    /* Subtitle / Tagline */
+    .sa-hero-subtitle {
+      margin-bottom: 34px;
+      font-size: clamp(1rem, 3.8vw, 1.15rem);
+      font-weight: 400;
+      line-height: 1.65;
+      color: #e5e5e5;
+      opacity: 0;
+      animation: saFadeUp 0.8s ease-out 0.5s forwards;
+    }
+
+    .sa-hero-subtitle strong {
+      color: #ff8c38;
+      font-weight: 700;
+    }
+
+    /* Buttons Container (Stacked Full Width) */
+    .sa-hero-buttons {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      opacity: 0;
+      animation: saFadeUp 0.8s ease-out 0.7s forwards;
+    }
+
+    .sa-hero-btn {
+      width: 100%;
+      padding: 16px 24px;
+      border-radius: 12px;
+      font-family: 'Noto Sans Sinhala', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* Button 1: අප ගැන හැඳින්වීම (Primary Orange) */
+    .sa-btn-primary {
+      background: linear-gradient(135deg, #ff6b00 0%, #e65100 100%);
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 8px 24px rgba(255, 107, 0, 0.35);
+    }
+
+    .sa-btn-primary:hover,
+    .sa-btn-primary:active {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(255, 107, 0, 0.5);
+    }
+
+    /* Button 2: කාලසටහන් බලන්න (Secondary White/Glass) */
+    .sa-btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(8px);
+    }
+
+    .sa-btn-secondary:hover,
+    .sa-btn-secondary:active {
+      background: #ffffff;
+      color: #111111;
+      border-color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    /* Smooth Fade-In + Slide-Up Animation */
+    @keyframes saFadeUp {
+      0% {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+
+    /*about*/
+    .sa-about-section {
+  background-color: #ffffff;
+  color: #1a1a1a;
+  padding: 75px 20px;
+  font-family: 'Poppins', 'Noto Sans Sinhala', sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+.sa-about-container {
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sa-about-logo-box {
+  width: 110px;
+  height: 110px;
+  border-radius: 24px;
+  background: #fff7f2;
+  border: 2px solid rgba(255, 107, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  margin-bottom: 24px;
+  box-shadow: 0 10px 30px rgba(255, 107, 0, 0.08);
+}
+
+.sa-about-logo-box img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.sa-about-tag {
+  color: #ff6b00;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+}
+
+.sa-about-heading {
+  font-size: clamp(1.75rem, 5vw, 2.4rem);
+  font-weight: 800;
+  color: #111111;
+  margin: 0 0 22px 0;
+  line-height: 1.25;
+}
+
+.sa-about-heading span {
+  color: #ff6b00;
+}
+
+.sa-lang-switcher {
+  display: inline-flex;
+  background: #f3f4f6;
+  padding: 5px;
+  border-radius: 50px;
+  border: 1px solid #e5e7eb;
+  margin-bottom: 28px;
+  gap: 4px;
+}
+
+.sa-lang-btn {
+  border: none;
+  background: transparent;
+  padding: 9px 22px;
+  border-radius: 50px;
+  font-family: 'Poppins', 'Noto Sans Sinhala', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #555555;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.sa-lang-btn.active {
+  background: #ff6b00;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(255, 107, 0, 0.3);
+}
+
+.sa-lang-btn:not(.active):hover {
+  color: #111111;
+}
+
+.sa-about-card {
+  background: #fafafa;
+  border: 1px solid #eeeeee;
+  border-top: 4px solid #ff6b00;
+  border-radius: 18px;
+  padding: 32px 26px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.04);
+  width: 100%;
+}
+
+.sa-about-text {
+  font-size: clamp(1rem, 3.6vw, 1.12rem);
+  line-height: 1.85;
+  color: #333333;
+  margin: 0;
+  transition: opacity 0.3s ease;
+}
+
+.sa-about-text.sa-sinhala-font {
+  font-family: 'Noto Sans Sinhala', sans-serif;
+  font-size: clamp(1.02rem, 3.8vw, 1.15rem);
+  line-height: 1.95;
+}
+
+.sa-text-fade {
+  animation: saLangFade 0.35s ease forwards;
+}
+
+@keyframes saLangFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (min-width: 640px) {
+  .sa-about-section {
+    padding: 95px 30px;
+  }
+  .sa-about-card {
+    padding: 40px 42px;
+  }
+}
+
+
+
+/*acrool animetion*/
+.sa-scroll-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+  will-change: opacity, transform;
+}
+
+.sa-scroll-reveal.sa-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+
+/*time table*/
+.sa-tt-section {
+  background-color: #0b0b0b;
+  color: #ffffff;
+  padding: 80px 20px;
+  font-family: 'Poppins', 'Noto Sans Sinhala', sans-serif;
+}
+
+.sa-tt-container {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.sa-tt-tag {
+  display: block;
+  text-align: center;
+  color: #ff6b00;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+}
+
+.sa-tt-heading {
+  text-align: center;
+  font-size: clamp(1.8rem, 5.5vw, 2.5rem);
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 12px 0;
+}
+
+.sa-tt-heading span {
+  color: #ff6b00;
+}
+
+.sa-tt-subtext {
+  text-align: center;
+  color: #bbbbbb;
+  font-size: 0.98rem;
+  margin: 0 auto 32px auto;
+  max-width: 540px;
+  line-height: 1.6;
+}
+
+.sa-tt-filter-box {
+  max-width: 440px;
+  margin: 0 auto 36px auto;
+  background: #161616;
+  border: 1px solid rgba(255, 107, 0, 0.35);
+  border-radius: 16px;
+  padding: 16px 18px;
+}
+
+.sa-tt-label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #ff8c38;
+  margin-bottom: 8px;
+}
+
+.sa-tt-select-wrap {
+  position: relative;
+}
+
+.sa-tt-select {
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 10px;
+  border: 1.5px solid #2e2e2e;
+  background-color: #0f0f0f;
+  color: #ffffff;
+  font-family: 'Poppins', 'Noto Sans Sinhala', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.sa-tt-select:focus,
+.sa-tt-select:hover {
+  border-color: #ff6b00;
+  box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.18);
+}
+
+.sa-tt-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.sa-tt-card {
+  background: #151515;
+  border: 1px solid #262626;
+  border-left: 4px solid #ff6b00;
+  border-radius: 16px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.sa-tt-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 107, 0, 0.65);
+}
+
+.sa-tt-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sa-tt-teacher-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.sa-tt-photo {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #ff6b00;
+  background-color: #222222;
+  flex-shrink: 0;
+}
+
+.sa-tt-teacher-name {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.3;
+}
+
+.sa-tt-medium-badge {
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.sa-medium-si {
+  background: rgba(255, 107, 0, 0.16);
+  color: #ff8c38;
+  border: 1px solid rgba(255, 107, 0, 0.45);
+}
+
+.sa-medium-en {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.sa-tt-details {
+  background: #0d0d0d;
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sa-tt-subject {
+  margin: 0;
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.sa-tt-schedule {
+  margin: 0;
+  font-size: 0.92rem;
+  color: #ff8c38;
+  font-weight: 600;
+}
+
+.sa-tt-empty {
+  background: #151515;
+  border: 1px dashed #333333;
+  border-radius: 16px;
+  padding: 36px 20px;
+  text-align: center;
+  color: #bbbbbb;
+  font-size: 0.98rem;
+}
+
+@media (min-width: 700px) {
+  .sa-tt-section {
+    padding: 95px 30px;
+  }
+
+  .sa-tt-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+  }
+}
+
+
+
+/*LMS*/
+.sa-lms-section {
+  background-color: #0b0b0b;
+  color: #ffffff;
+  padding: 80px 20px;
+  font-family: 'Poppins', 'Noto Sans Sinhala', sans-serif;
+}
+
+.sa-lms-container {
+  max-width: 1020px;
+  margin: 0 auto;
+}
+
+.sa-lms-card {
+  background: linear-gradient(145deg, #161616 0%, #101010 100%);
+  border: 1px solid rgba(255, 107, 0, 0.35);
+  border-radius: 22px;
+  padding: 28px 22px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: center;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.sa-lms-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.sa-lms-badge {
+  display: inline-block;
+  background: rgba(255, 107, 0, 0.15);
+  color: #ff8c38;
+  border: 1px solid rgba(255, 107, 0, 0.45);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.sa-lms-title {
+  margin: 0 0 14px 0;
+  font-size: clamp(1.75rem, 5vw, 2.4rem);
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.sa-lms-title span {
+  color: #ff6b00;
+}
+
+.sa-lms-desc {
+  margin: 0 0 18px 0;
+  color: #cccccc;
+  font-size: 0.98rem;
+  line-height: 1.7;
+}
+
+.sa-lms-points {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sa-lms-points li {
+  position: relative;
+  padding-left: 22px;
+  color: #f0f0f0;
+  font-size: 0.93rem;
+  line-height: 1.5;
+}
+
+.sa-lms-points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: #ff6b00;
+}
+
+.sa-lms-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+}
+
+.sa-lms-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ff6b00;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.98rem;
+  padding: 13px 24px;
+  border-radius: 12px;
+  border: 1px solid #ff6b00;
+  transition: transform 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.sa-lms-btn-primary:hover {
+  background-color: #ff7f24;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(255, 107, 0, 0.32);
+}
+
+.sa-lms-visual {
+  width: 100%;
+}
+
+.sa-lms-box {
+  background: #0b0b0b;
+  border: 1px solid #262626;
+  border-left: 4px solid #ff6b00;
+  border-radius: 18px;
+  padding: 22px 20px;
+}
+
+.sa-lms-box-top {
+  display: flex;
+  gap: 7px;
+  margin-bottom: 16px;
+}
+
+.sa-lms-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #333333;
+}
+
+.sa-lms-dot:first-child {
+  background: #ff6b00;
+}
+
+.sa-lms-box-label {
+  margin: 0 0 6px 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: #ff8c38;
+}
+
+.sa-lms-box-heading {
+  margin: 0 0 10px 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.sa-lms-box-sub {
+  margin: 0 0 18px 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #b5b5b5;
+}
+
+.sa-lms-url-pill {
+  background: #161616;
+  border: 1px solid rgba(255, 107, 0, 0.3);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 10px 14px;
+  border-radius: 10px;
+  word-break: break-all;
+}
+
+@media (min-width: 768px) {
+  .sa-lms-section {
+    padding: 95px 30px;
+  }
+
+  .sa-lms-card {
+    grid-template-columns: 1.25fr 0.85fr;
+    padding: 40px 36px;
+    gap: 32px;
+  }
+
+  .sa-lms-actions {
+    width: auto;
+  }
+}
+
+
+/*contact page*/
+.sa-ct-section {
+  background-color: #ffffff;
+  color: #141414;
+  padding: 80px 20px;
+  font-family: 'Poppins', 'Noto Sans Sinhala', sans-serif;
+  border-top: 1px solid #eeeeee;
+}
+
+.sa-ct-container {
+  max-width: 1020px;
+  margin: 0 auto;
+}
+
+.sa-ct-tag {
+  display: block;
+  text-align: center;
+  color: #ff6b00;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+}
+
+.sa-ct-heading {
+  text-align: center;
+  font-size: clamp(1.8rem, 5.5vw, 2.5rem);
+  font-weight: 800;
+  color: #141414;
+  margin: 0 0 12px 0;
+}
+
+.sa-ct-heading span {
+  color: #ff6b00;
+}
+
+.sa-ct-subtext {
+  text-align: center;
+  color: #555555;
+  font-size: 0.98rem;
+  margin: 0 auto 38px auto;
+  max-width: 580px;
+  line-height: 1.65;
+}
+
+.sa-ct-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.sa-ct-card {
+  background-color: #fafafa;
+  border: 1px solid #e6e6e6;
+  border-top: 4px solid #ff6b00;
+  border-radius: 16px;
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.sa-ct-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 107, 0, 0.45);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.07);
+}
+
+.sa-ct-card-highlight {
+  background-color: #fff8f3;
+  border-color: rgba(255, 107, 0, 0.35);
+}
+
+.sa-ct-label {
+  display: inline-block;
+  width: fit-content;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #ff6b00;
+  background-color: rgba(255, 107, 0, 0.12);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.sa-ct-title {
+  margin: 4px 0 2px 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #141414;
+}
+
+.sa-ct-value {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #141414;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.sa-ct-value:hover {
+  color: #ff6b00;
+}
+
+.sa-ct-mail {
+  font-size: 0.98rem;
+  word-break: break-all;
+}
+
+.sa-ct-note {
+  margin: 4px 0 0 0;
+  font-size: 0.88rem;
+  color: #666666;
+  line-height: 1.5;
+}
+
+@media (min-width: 600px) {
+  .sa-ct-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (min-width: 960px) {
+  .sa-ct-section {
+    padding: 95px 30px;
+  }
+
+  .sa-ct-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+}
+
+
+
+/*register form*/
+.sa-rg-section {
+  background-color: #0b0b0b;
+  color: #ffffff;
+  padding: 80px 20px;
+  font-family: 'Poppins', 'Noto Sans Sinhala', sans-serif;
+}
+
+.sa-rg-container {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.sa-rg-tag {
+  display: block;
+  text-align: center;
+  color: #ff6b00;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+}
+
+.sa-rg-heading {
+  text-align: center;
+  font-size: clamp(1.8rem, 5.5vw, 2.5rem);
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 12px 0;
+}
+
+.sa-rg-heading span {
+  color: #ff6b00;
+}
+
+.sa-rg-subtext {
+  text-align: center;
+  color: #bbbbbb;
+  font-size: 0.96rem;
+  margin: 0 auto 32px auto;
+  max-width: 500px;
+  line-height: 1.6;
+}
+
+.sa-rg-card {
+  background: #151515;
+  border: 1px solid rgba(255, 107, 0, 0.35);
+  border-top: 4px solid #ff6b00;
+  border-radius: 20px;
+  padding: 26px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+}
+
+.sa-rg-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.sa-rg-label {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #ff8c38;
+}
+
+.sa-rg-input,
+.sa-rg-select,
+.sa-rg-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 15px;
+  border-radius: 12px;
+  border: 1.5px solid #2b2b2b;
+  background-color: #0e0e0e;
+  color: #ffffff;
+  font-family: 'Poppins', 'Noto Sans Sinhala', sans-serif;
+  font-size: 0.96rem;
+  outline: none;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.sa-rg-textarea {
+  resize: vertical;
+  min-height: 88px;
+}
+
+.sa-rg-input::placeholder,
+.sa-rg-textarea::placeholder {
+  color: #777777;
+}
+
+.sa-rg-input:focus,
+.sa-rg-select:focus,
+.sa-rg-textarea:focus {
+  border-color: #ff6b00;
+  box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.18);
+}
+
+.sa-rg-btn {
+  margin-top: 6px;
+  width: 100%;
+  padding: 14px 20px;
+  border: none;
+  border-radius: 12px;
+  background-color: #ff6b00;
+  color: #ffffff;
+  font-family: 'Poppins', 'Noto Sans Sinhala', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.sa-rg-btn:hover {
+  background-color: #ff7e22;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(255, 107, 0, 0.32);
+}
+
+@media (min-width: 640px) {
+  .sa-rg-section {
+    padding: 95px 30px;
+  }
+
+  .sa-rg-card {
+    padding: 34px 30px;
+  }
+}
+
+
+/*footer*/
+.sa-ft-section {
+  background: linear-gradient(180deg, #071326 0%, #040b17 100%);
+  color: #ffffff;
+  padding: 52px 20px 36px 20px;
+  font-family: 'Poppins', 'Noto Sans Sinhala', sans-serif;
+  border-top: 2px solid rgba(255, 107, 0, 0.45);
+}
+
+.sa-ft-container {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.sa-ft-socials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.sa-ft-icon-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background-color: #0d2242;
+  border: 1px solid rgba(255, 107, 0, 0.35);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.sa-ft-icon-btn:hover {
+  background-color: #ff6b00;
+  border-color: #ff6b00;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(255, 107, 0, 0.32);
+}
+
+.sa-ft-svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+
+.sa-ft-credit {
+  width: 100%;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.92rem;
+  color: #b8c7de;
+}
+
+.sa-ft-brand {
+  font-weight: 700;
+  color: #ff8c38;
+}
+
+.sa-ft-divider {
+  color: rgba(255, 255, 255, 0.28);
+}
+
+.sa-ft-phone {
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.sa-ft-phone:hover {
+  color: #ff8c38;
+}
+
+@media (min-width: 640px) {
+  .sa-ft-section {
+    padding: 60px 30px 40px 30px;
+  }
+}
+
+
+
+
+  </style>
+</head>
+<body>
+
+  <section class="sa-hero-wrapper">
+    <div class="sa-hero-overlay"></div>
+
+    <div class="sa-hero-content">
+      <!-- Location Badge -->
+      <div class="sa-hero-location">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/>
+        </svg>
+        <span>හොදම ගුරුවරු එකම තැනකින්</span>
+      </div>
+
+      <!-- Academy Name -->
+      <h1 class="sa-hero-title">
+        Success <span>Academy</span>
+      </h1>
+
+      <!-- Subtitle / Intro Text -->
+      <p class="sa-hero-subtitle">
+       දැනුමින් පිරිපුන් අනාගත පරපුරක සිහින යථාර්ථයක් කරන <strong>බොල්ලත ප්‍රදේශයේ</strong> ප්‍රමුඛතම උසස් අධ්‍යාපන ආයතනය.
+      </p>
+
+      <!-- Stacked Full-Width Buttons -->
+      <div class="sa-hero-buttons">
+        <a href="#about" class="sa-hero-btn sa-btn-primary">
+          අප ගැන හැඳින්වීම
+        </a>
+        <a href="#timetable" class="sa-hero-btn sa-btn-secondary">
+          කාලසටහන් බලන්න
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="sa-about-section">
+  <div class="sa-about-container">
+
+    <div class="sa-about-logo-box sa-scroll-reveal"> 
+      <img src="logo.jpg" alt="Success Academy Logo">
+    </div>
+
+    <span class="sa-about-tag sa-scroll-reveal" id="saAboutTag ">Who We Are</span>
+    <h2 class="sa-about-heading sa-scroll-reveal" id="saAboutTitle">
+      About <span>Success Academy</span>
+    </h2>
+
+    <div class="sa-lang-switcher sa-scroll-reveal" role="group" aria-label="Language Switcher">
+      <button type="button" class="sa-lang-btn active" id="saBtnEn" onclick="saSwitchAboutLang('en')">
+        English
+      </button>
+      <button type="button" class="sa-lang-btn" id="saBtnSi" onclick="saSwitchAboutLang('si')">
+        සිංහල
+      </button>
+    </div>
+
+    <div class="sa-about-card sa-scroll-reveal">
+      <p class="sa-about-text" id="saAboutText">
+        Our institute is dedicated to providing comprehensive, high-quality education to students of all ages. We offer a wide range of academic programs, from primary to advanced levels, guided by experienced lecturers and teachers. With a focus on individual growth, discipline, and mutual respect, we strive to nurture well-rounded, intelligent, and capable individuals who are prepared for future academic and professional success.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+
+<section id="timetable" class="sa-tt-section">
+  <div class="sa-tt-container">
+
+    <span class="sa-tt-tag sa-scroll-reveal">Class Schedule</span>
+    <h2 class="sa-tt-heading sa-scroll-reveal">
+      පන්ති <span>කාලසටහන</span>
+    </h2>
+    <p class="sa-tt-subtext sa-scroll-reveal">
+      ඔබේ ශ්‍රේණිය හෝ පාඨමාලාව තෝරා ගුරුවරුන්ගේ පන්ති වේලාවන් බලන්න.
+    </p>
+
+    <!-- Dropdown Filter -->
+    <div class="sa-tt-filter-box sa-scroll-reveal">
+      <label for="saGradeSelect" class="sa-tt-label">ශ්‍රේණිය / පාඨමාලාව තෝරන්න:</label>
+      <div class="sa-tt-select-wrap">
+        <select id="saGradeSelect" class="sa-tt-select" onchange="saRenderTimetable()">
+          <option value="Primary">Primary</option>
+          <option value="6">6 ශ්‍රේණිය</option>
+          <option value="7">7 ශ්‍රේණිය</option>
+          <option value="8">8 ශ්‍රේණිය</option>
+          <option value="9">9 ශ්‍රේණිය</option>
+          <option value="10">10 ශ්‍රේණිය</option>
+          <option value="11">11 ශ්‍රේණිය</option>
+          <option value="වෙනත් පාඨමාලා">A/L සහ වෙනත් පාඨමාලා</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Cards Container -->
+    <div id="saTimetableGrid" class="sa-tt-grid"></div>
+
+  </div>
+</section>
+
+<section id="lms" class="sa-lms-section">
+  <div class="sa-lms-container">
+
+    <div class="sa-lms-card sa-scroll-reveal">
+      <div class="sa-lms-content">
+        <span class="sa-lms-badge sa-scroll-reveal">Student Learning Portal</span>
+        <h2 class="sa-lms-title sa-scroll-reveal">
+          Success Academy <span>LMS</span>
+        </h2>
+        <p class="sa-lms-desc sa-scroll-reveal">
+          දැනුමෙන් සවිමත් වෙමු! දක්ෂතාවෙන් ලෝකය ජය ගනිමු! <br> SUCCESS ACADEMY අපව තෝරාගත යුත්තේ ඇයි?
+        </p>
+
+        <ul class="sa-lms-points sa-scroll-reveal">
+          <li>උපාධිලත් පලපුරුදක් ඇතු ගුරු මණ්ඩලය</li>
+          <li>නවීන AC| Smart පන්තිකාමර</li>
+          <li>සෑම සිසුවෙකුටම පුද්ගලික අවදානය</li>
+          <li>ආරක්ෂිත හා මිතුරු පාසල් පරිසරය</li>
+          <li>Skill Development Programs</li>
+          <li>සාධාරණ ගාස්තු</li>
+        </ul>
+
+        <div class="sa-lms-actions sa-scroll-reveal">
+          <a
+            href="https://successbollatha.itsignaturelanka.com/home.php"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="sa-lms-btn-primary"
+          >
+            LMS වෙත පිවිසෙන්න
+          </a>
+        </div>
+      </div>
+
+      <div class="sa-lms-visual sa-scroll-reveal">
+        <div class="sa-lms-box">
+          <div class="sa-lms-box-top">
+            <span class="sa-lms-dot"></span>
+            <span class="sa-lms-dot"></span>
+            <span class="sa-lms-dot"></span>
+          </div>
+          <p class="sa-lms-box-label">ONLINE LEARNING SYSTEM</p>
+          <h3 class="sa-lms-box-heading">Success Academy Portal</h3>
+          <p class="sa-lms-box-sub">
+            පෙර පාසලේ සිට උසස් පෙළ දක්වා සිසුන්ට අධ්‍යයන කටයුතු පහසු කරන නිල LMS පිටුව.
+          </p>
+          <div class="sa-lms-url-pill">
+            successbollatha.itsignaturelanka.com
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="register" class="sa-rg-section">
+  <div class="sa-rg-container">
+
+    <span class="sa-rg-tag sa-scroll-reveal">Student Registration</span>
+    <h2 class="sa-rg-heading sa-scroll-reveal">
+      පන්ති සඳහා <span>ලියාපදිංචි</span> වන්න
+    </h2>
+    <p class="sa-rg-subtext sa-scroll-reveal">
+      පහත විස්තර පුරවා Send ඔබන්න. එවිට විස්තර සමඟ WhatsApp පණිවිඩය සූදානම් වේ.
+    </p>
+
+    <form id="saRegisterForm" class="sa-rg-card sa-scroll-reveal" onsubmit="saSendToWhatsApp(event)">
+
+      <div class="sa-rg-field">
+        <label for="saStudentName" class="sa-rg-label">ළමයාගේ නම *</label>
+        <input
+          type="text"
+          id="saStudentName"
+          class="sa-rg-input"
+          placeholder="උදා: කවිඳු පෙරේරා"
+          required
+        >
+      </div>
+
+      <div class="sa-rg-field">
+        <label for="saStudentGrade" class="sa-rg-label">ශ්‍රේණිය *</label>
+        <select id="saStudentGrade" class="sa-rg-select" required>
+          <option value="" disabled selected>ශ්‍රේණිය / පාඨමාලාව තෝරන්න</option>
+          <option value="Primary">Primary</option>
+          <option value="Grade 6">6</option>
+          <option value="Grade 7">7</option>
+          <option value="Grade 8">8</option>
+          <option value="Grade 9">9</option>
+          <option value="Grade 10">10</option>
+          <option value="Grade 11">11</option>
+          <option value="වෙනත් පාඨමාලා">වෙනත් පාඨමාලා</option>
+        </select>
+      </div>
+
+      <div class="sa-rg-field">
+        <label for="saSubjects" class="sa-rg-label">සම්බන්ධ වීමට අදහස් කරන විෂයන් *</label>
+        <textarea
+          id="saSubjects"
+          class="sa-rg-textarea"
+          rows="3"
+          placeholder="උදා: ගණිතය, විද්‍යාව, ඉංග්‍රීසි (type කරන්න)"
+          required
+        ></textarea>
+      </div>
+
+      <button type="submit" class="sa-rg-btn">
+        WhatsApp මඟින් යවන්න
+      </button>
+
+    </form>
+
+  </div>
+</section>
+
+
+<section id="contact" class="sa-ct-section">
+  <div class="sa-ct-container">
+
+    <span class="sa-ct-tag sa-scroll-reveal">Get In Touch</span>
+    <h2 class="sa-ct-heading sa-scroll-reveal">
+      අපව <span>සම්බන්ධ</span> කරගන්න
+    </h2>
+    <p class="sa-ct-subtext sa-scroll-reveal">
+      පන්ති විස්තර, ලියාපදිංචි වීම් සහ අනෙකුත් තොරතුරු සඳහා පහත දුරකථන අංක හෝ විද්‍යුත් තැපෑල මඟින් අප හා සම්බන්ධ වන්න.
+    </p>
+
+    <div class="sa-ct-grid">
+
+      <!-- Office -->
+      <div class="sa-ct-card sa-scroll-reveal">
+        <span class="sa-ct-label">Office</span>
+        <h3 class="sa-ct-title">කාර්යාලය</h3>
+        <a href="tel:0740970677" class="sa-ct-value">074 097 0677</a>
+        <p class="sa-ct-note">සාමාන්‍ය විමසීම් සඳහා අමතන්න</p>
+      </div>
+
+      <!-- Sachini -->
+      <div class="sa-ct-card sa-scroll-reveal">
+        <span class="sa-ct-label">Direct Contact</span>
+        <h3 class="sa-ct-title">Sachini</h3>
+        <a href="tel:0774009950" class="sa-ct-value">077 400 9950</a>
+        <p class="sa-ct-note">පන්ති හා ලියාපදිංචි විමසීම්</p>
+      </div>
+
+      <!-- WhatsApp Only -->
+      <div class="sa-ct-card sa-ct-card-highlight sa-scroll-reveal">
+        <span class="sa-ct-label">WhatsApp Only</span>
+        <h3 class="sa-ct-title">WhatsApp පණිවිඩ</h3>
+        <a
+          href="https://wa.me/94765350356"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="sa-ct-value"
+        >
+          0765350356
+        </a>
+        <p class="sa-ct-note">WhatsApp මඟින් පමණක් සම්බන්ධ වන්න</p>
+      </div>
+
+      <!-- Email -->
+      <div class="sa-ct-card sa-scroll-reveal">
+        <span class="sa-ct-label">Email</span>
+        <h3 class="sa-ct-title">විද්‍යුත් තැපෑල</h3>
+        <a href="mailto:successadmy.info@gmail.com" class="sa-ct-value sa-ct-mail">
+          successadmy.info@gmail.com
+        </a>
+        <p class="sa-ct-note">ලිපිලේඛන හා විස්තර එවීමට</p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<footer id="footer" class="sa-ft-section">
+    <span style="font-size: 15px; color: rgb(212, 199, 199);">දැනුමින් පිරුනු අනාගත පරපුරක් උදෙසා <br></span> <br>
+  <div class="sa-ft-container">
+
+    <div class="sa-ft-socials sa-scroll-reveal">
+      <a
+        href="https://www.facebook.com/share/1Koy98LNpX/?mibextid=wwXIfr"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Facebook"
+        class="sa-ft-icon-btn"
+      >
+        <svg viewBox="0 0 24 24" class="sa-ft-svg" aria-hidden="true">
+          <path d="M13.5 22v-8.2h2.7l.4-3.2h-3.1V8.5c0-.9.3-1.6 1.6-1.6h1.7V4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.4v3.2h2.8V22h3.3z"/>
+        </svg>
+      </a>
+
+      <a
+        href="https://wa.me/94765350356"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="WhatsApp"
+        class="sa-ft-icon-btn"
+      >
+        <svg viewBox="0 0 24 24" class="sa-ft-svg" aria-hidden="true">
+          <path d="M20.5 3.5A11.8 11.8 0 0 0 12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6A11.9 11.9 0 0 0 12 24c6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.5-8.5zM12 21.9c-1.8 0-3.6-.5-5.2-1.4l-.4-.2-3.7 1 1-3.6-.3-.4A9.8 9.8 0 0 1 2.1 12C2.1 6.5 6.5 2.1 12 2.1c2.6 0 5.1 1 7 2.9 1.9 1.9 2.9 4.4 2.9 7 0 5.4-4.4 9.9-9.9 9.9zm5.4-7.4c-.3-.1-1.8-.9-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-1 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2-.2-.3 0-.5.1-.6l.5-.6.2-.4c.1-.2.1-.4 0-.5-.1-.1-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/>
+        </svg>
+      </a>
+    </div>
+
+    <div class="sa-ft-credit sa-scroll-reveal">
+        <span>Design & Development By</span>
+      <span class="sa-ft-brand">Home Artist</span>
+      <span class="sa-ft-divider">|</span>
+      <a href="tel:0781227941" class="sa-ft-phone">0781227941</a>
+    </div>
+
+  </div>
+</footer>
+
+<script>
+    //about
+function saSwitchAboutLang(lang) {
+  const tagEl = document.getElementById('saAboutTag');
+  const titleEl = document.getElementById('saAboutTitle');
+  const textEl = document.getElementById('saAboutText');
+  const btnEn = document.getElementById('saBtnEn');
+  const btnSi = document.getElementById('saBtnSi');
+
+  if (textEl) {
+    textEl.classList.remove('sa-text-fade');
+    void textEl.offsetWidth;
+    textEl.classList.add('sa-text-fade');
+  }
+
+  if (lang === 'si') {
+    if (tagEl) tagEl.textContent = 'අප ගැන හැඳින්වීම';
+    if (titleEl) titleEl.innerHTML = '<span>Success Academy</span> පිළිබඳව';
+    if (textEl) {
+      textEl.textContent = 'දැනුමෙන් සවිමත් වෙමු! දක්ෂතාවෙන් ලෝකය ජය ගනිමු!ඔබේ දරුවාගේ සිහින ජයග්‍රහණ බවට පත් කරන විශිෂ්ට අධ්‍යාපනික තෝතැන්න.පෙර පාසලේ සිට උසස් පෙළ දක්වා සිංහල හා ඉංග්‍රීසි මාධ්‍යයෙන් ගුණාත්මක අධ්‍යාපනයත්, පෞරුෂය හා කුසලතා සංවර්ධනයත් එකම තැනකින්.  Success Academy – අද දක්ෂ දරුවෙක්, හෙට ලොව දිනන නායකයෙක්!';
+      textEl.classList.add('sa-sinhala-font');
+    }
+
+    if (btnSi) btnSi.classList.add('active');
+    if (btnEn) btnEn.classList.remove('active');
+  } else {
+    if (tagEl) tagEl.textContent = 'Who We Are';
+    if (titleEl) titleEl.innerHTML = 'About <span>Success Academy</span>';
+    if (textEl) {
+      textEl.textContent = 'Our institute is dedicated to providing comprehensive, high-quality education to students of all ages. We offer a wide range of academic programs, from primary to advanced levels, guided by experienced lecturers and teachers. With a focus on individual growth, discipline, and mutual respect, we strive to nurture well-rounded, intelligent, and capable individuals who are prepared for future academic and professional success.';
+      textEl.classList.remove('sa-sinhala-font');
+    }
+
+    if (btnEn) btnEn.classList.add('active');
+    if (btnSi) btnSi.classList.remove('active');
+  }
+}
+
+
+//scrool animation 
+document.addEventListener("DOMContentLoaded", function () {
+  const saRevealItems = document.querySelectorAll(".sa-scroll-reveal");
+
+  if (!("IntersectionObserver" in window)) {
+    saRevealItems.forEach(function (item) {
+      item.classList.add("sa-revealed");
+    });
+    return;
+  }
+
+  const saObserver = new IntersectionObserver(
+    function (entries, observer) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("sa-revealed");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    {
+      threshold: 0.15,
+      rootMargin: "0px 0px -30px 0px"
+    }
+  );
+
+  saRevealItems.forEach(function (item) {
+    saObserver.observe(item);
+  });
+});
+
+
+
+//time table
+const saDefaultTeacherPhoto = "https://cdn-icons-png.flaticon.com/512/3135/3135715.png";
+
+// කාලසටහන් දත්ත ලැයිස්තුව (අලුත් card එකක් දාන්න මේකට object එකක් එකතු කරන්න; අයින් කරන්න ඕන එක මකන්න)
+const saTimetableData = [
+
+
+  // Vishawa Sadasahani
+ 
+  {
+    category: "Primary",
+    teacher: "Vishawa Sadasahani",
+    photo: "vishva.jpg",
+    medium: "සිංහල මාධ්‍ය",
+    subject: "Theory (Grade 3-5)",
+    schedule: "සෑම සෙනසුරාදාම\u00A0(7:00 - 9:00)"
+  },
+
+  {
+    category: "Primary",
+    teacher: "Vishawa Sadasahani",
+    photo: "vishva.jpg",
+    medium: "සිංහල මාධ්‍ය",
+    subject: "Theory (Grade 5)",
+    schedule: "සෑම සෙනසුරාදාම\u00A0(11:00 - 13:00) <br> සෑම ඉරිදාම\u00A0(16:00 - 19:00)"
+  },
+
+  
+
+  {
+    category: "Primary",
+    teacher: "Vishawa Sadasahani",
+    photo: "vishva.jpg",
+    medium: "සිංහල මාධ්‍ය",
+    subject: "Theory (Grade 4)",
+    schedule: "සෑම සෙනසුරාදාම\u00A0(9:00 - 11:00) <br> සෑම ඉරිදාම\u00A0(14:00 - 17:00)"
+  },
+
+
+  //Kaushalya Wickramasinghe
+  {
+    category: "Primary",
+    teacher: "Kaushalya Wickramasinghe",
+    photo: saDefaultTeacherPhoto,
+    medium: "සිංහල මාධ්‍ය",
+    subject: "අකුරු පන්තිය (Grade 1)", 
+    schedule: "සෑම සෙනසුරාදාම\u00A0(11:00 - 13:00) "
+  },
+
+  {
+    category: "Primary",
+    teacher: "Kaushalya Wickramasinghe",
+    photo: saDefaultTeacherPhoto,
+    medium: "සිංහල මාධ්‍ය",
+    subject: "අකුරු පන්තිය (Grade 2)", 
+    schedule: "සෑම සෙනසුරාදාම\u00A0(15:30 - 17:30) "
+  },
+
+
+ 
+
+  // Manik kumari
+  {
+    category: "වෙනත් පාඨමාලා",
+    teacher: "Manik kumari",
+    photo: "kumari.jpg",
+    medium: "සිංහල මාධ්‍ය",
+    subject: "A/L Dancing ",
+    schedule: "සෑම\u00A0 අගහරුවාදාම\u00A0(16:00 - 18:30) "
+  },
+
+
+  {
+    category: "වෙනත් පාඨමාලා",
+    teacher: "Manik kumari",
+    photo: "kumari.jpg",
+    medium: "සිංහල මාධ්‍ය",
+    subject: " Dancing Practical ",
+    schedule: "සෑම\u00A0 ඉරිදාම\u00A0(11:00 - 13:00)-Group A <br> සෑම\u00A0 ඉරිදාම\u00A0(13:00 - 15:00)-Group B"
+  },
+
+  //sadun 
+  {
+    category: "වෙනත් පාඨමාලා",
+    teacher: "Sadun Kalhara",
+    photo: "kalhara.jpg",
+    medium: "සිංහල මාධ්‍ය", 
+    subject: "Western Dance ",
+    schedule: "සෑම\u00A0සෙනසුරාදාම\u00A0(9:00 - 11:00)" 
+  },
+
+
+  //Hansika English 
+  {
+    category: ["Primary", "6"],
+    teacher: "Hansika Silva",
+    photo: "hansika.jpg",
+    medium: "සිංහල මාධ්‍ය",
+    subject: "S. English (Grade 3-6)",
+    schedule: "සෑම\u00A0බ්‍රහස්පතින්දාම\u00A0(16:00 - 18:00)"
+  },
+
+  {
+    category: ["10", "9","8","11"],
+    teacher: "Hansika Silva",
+    photo: "hansika.jpg",
+    medium: "සිංහල මාධ්‍ය",
+    subject: "English ",
+    schedule: "සෑම\u00A0සිකුරාදාම\u00A0(16:00 - 18:00)"
+  },
+
+  {
+    category: "වෙනත් පාඨමාලා",
+    teacher: "Hansika Silva",
+    photo: "hansika.jpg",
+    medium: "සිංහල මාධ්‍ය",
+    subject: "Sporken English ",
+    schedule: "සෑම\u00A0සෙනසුරාදාම \u00A0(19:00 - 21:00)"
+  },
+
+  //Lahiru 
+  {
+    category: "11",
+    teacher: "Lahiru Mudannayake",
+    photo: "lahiru.jpg",
+    medium: "සිංහල මාධ්‍ය",
+    subject: "Science ",
+    schedule: "සෑම\u00A0 සදුදාවකම\u00A0(18:30 - 12:30) "
+  },
+
+
+
+  //amila ict
+  {
+    category: "Primary",
+    teacher: "Amila Channa",
+    photo: "amila.jpg",
+    medium: "සිංහල මාධ්‍ය",
+    subject: "ICT (Primary)",
+    schedule: "සෑම\u00A0 අගහරුවාදාම\u00A0(15:45 - 17:45)"
+  },
+
+  {
+    category: "9",
+    teacher: "Amila Channa",
+    photo: "amila.jpg",
+    medium: "සිංහල මාධ්‍ය",
+    subject: "ICT ",
+    schedule: "සෑම\u00A0 බදාදාම\u00A0(18:30 - 20:30)"
+  },
+
+  {
+    category: "10",
+    teacher: "Amila Channa",
+    photo: "amila.jpg",
+    medium: "සිංහල මාධ්‍ය",
+    subject: "ICT ",
+    schedule: "සෑම\u00A0 බ්‍රහස්පතින්දාම\u00A0(19:00 - 21:00)"
+  },
+
+  {
+    category: "8",
+    teacher: "Amila Channa",
+    photo: "amila.jpg",
+    medium: "සිංහල මාධ්‍ය",
+    subject: "ICT ",
+    schedule: "සෑම\u00A0 සිකුරාදාම\u00A0(19:00 - 21:00)" 
+  },
+
+  {
+    category: "6",
+    teacher: "Amila Channa",
+    photo: "amila.jpg",
+    medium: "සිංහල මාධ්‍ය",
+    subject: "ICT ",
+    schedule: "සෑම\u00A0 සෙනසුරාදාම\u00A0(16:00 - 18:00)"
+  },
+
+  {
+    category: "7",
+    teacher: "Amila Channa",
+    photo: "amila.jpg",
+    medium: "සිංහල මාධ්‍ය",
+    subject: "ICT ",
+    schedule: "සෑම\u00A0 සෙනසුරාදාම\u00A0(18:30 - 20:30)"
+  },
+
+
+
+//priyanawada
+  
+  {
+    category: "11",
+    teacher: "Priyanwada Koralegedara",
+    photo: "priyanvada.jpg",
+    medium: "සිංහල මාධ්‍ය",
+    subject: "ICT",
+    schedule: "සෑම\u00A0 බ්‍රහස්පතින්දාම\u00A0(14:00 - 16:00)"
+  },
+
+
+
+  //aravinda bandara
+  {
+    category: "10",
+    teacher: "Aravinda Bandara",
+    photo: "aravinda.jpg",
+    medium: "සිංහල මාධ්‍ය",
+    subject: "ව්‍යාපාර හා ගිණුම්කරන අද්‍යනය",
+    schedule: "සෑම\u00A0සිකුරාදාම\u00A0(16:00 - 18:00)"
+  },
+
+   {
+    category: "11",
+    teacher: "Aravinda Bandara",
+    photo: "aravinda.jpg",
+    medium: "සිංහල මාධ්‍ය",
+    subject: "ව්‍යාපාර හා ගිණුම්කරන අද්‍යනය",
+    schedule: "සෑම\u00A0 අගහරුවාදාම\u00A0(16:00 - 18:00) "
+  },
+
+  
+  //ishara 
+   {
+    category: "9",
+    teacher: "Ishara Rajapaksha",
+    photo: "ishara.jpg",
+    medium: "English Medium",
+    subject: "Maths",
+    schedule: "සෑම\u00A0බ්‍රහස්පතින්දාම\u00A0(16:00 - 18:00)"
+  },
+
+   {
+    category: "7",
+    teacher: "Ishara Rajapaksha",
+    photo: "ishara.jpg",
+    medium: "English Medium",
+    subject: "Maths",
+    schedule: "සෑම\u00A0සෙනසුරාදා\u00A0(8:30 - 10:30)"
+  },
+
+
+
+
+  //Heshan Prasanga
+  {
+    category: "11",
+    teacher: "Heshan Prasanga ",
+    photo: "heshan.jpg",
+    medium: "සිංහල මාධ්‍ය",
+    subject: "Maths",
+    schedule: "සෑම\u00A0 අගහරුවාදාම\u00A0(18:00 - 21:00)"
+  },
+   {
+    category: "9",
+    teacher: "Heshan Prasanga ",
+    photo: "heshan.jpg",
+    medium: "සිංහල මාධ්‍ය",
+    subject: "Maths",
+    schedule: "සෑම\u00A0 සිකුරාදාම\u00A0(15:30 - 17:30)"
+  },
+  {
+    category: "10",
+    teacher: "Heshan Prasanga ",
+    photo: "heshan.jpg",
+    medium: "සිංහල මාධ්‍ය",
+    subject: "Maths",
+    schedule: "සෑම\u00A0 සිකුරාදාම\u00A0(18:00 - 21:00)"
+  },
+
+  {
+    category: "8",
+    teacher: "Heshan Prasanga ",
+    photo: "heshan.jpg",
+    medium: "සිංහල මාධ්‍ය",
+    subject: "Maths",
+    schedule: "සෑම\u00A0 ඉරිදාම\u00A0(14:00 - 16:00)"
+  },
+
+  {
+    category: "6",
+    teacher: "Heshan Prasanga ",
+    photo: "heshan.jpg",
+    medium: "සිංහල මාධ්‍ය",
+    subject: "Maths",
+    schedule: "සෑම\u00A0 ඉරිදාම\u00A0(16:00 - 18:00)"
+  },
+
+  {
+    category: "7",
+    teacher: "Heshan Prasanga ",
+    photo: "heshan.jpg",
+    medium: "සිංහල මාධ්‍ය",
+    subject: "Maths",
+    schedule: "සෑම\u00A0 ඉරිදාම\u00A0(18:00 - 21:00)"
+  },
+  
+
+//kumara sri
+  {
+    category: "10",
+    teacher: "Kumara Sri Ariyawansha",
+    photo: "kumara.jpg",
+    medium: "සිංහල මාධ්‍ය",
+    subject: "Sinhala ",
+    schedule: "සෑම\u00A0 බදාදාම\u00A0(16:00 - 18:00)A-2027 <br> සෑම\u00A0 ඉරිදාම\u00A0(16:30 - 18:30)B-2027"
+  },
+  {
+    category: "11",
+    teacher: "Kumara Sri Ariyawansha",
+    photo: "kumara.jpg",
+    medium: "සිංහල මාධ්‍ය",
+    subject: "Sinhala ",
+    schedule: "සෙනසුරාදා(14:00 - 16:00) A-2027 <br>සෙනසුරාදා\u00A0(16:00 - 17:00)AR-2027 <br> සෑම\u00A0 බදාදාම\u00A0(18:00 - 20:00)B-2027 <br> සෑම\u00A0 බදාදාම\u00A0(20:00 - 21:30)BR-2027 ", 
+    
+  },
+
+  {
+    category: "8",
+    teacher: "Kumara Sri Ariyawansha",
+    photo: "kumara.jpg",
+    medium: "සිංහල මාධ්‍ය",
+    subject: "Sinhala ",
+    schedule: "සෑම\u00A0 සෙනසුරාදාම\u00A0(17:30 - 19:00)"
+  },
+
+
+  {
+    category: "9",
+    teacher: "Kumara Sri Ariyawansha",
+    photo: "kumara.jpg",
+    medium: "සිංහල මාධ්‍ය",
+    subject: "Sinhala ",
+    schedule: "සෑම\u00A0 ඉරිදාම\u00A0(14:30 - 16:30)"
+  },
+
+   
+
+  //Sajahan 
+
+  {
+    category: "11",
+    teacher: "Sajahan Kadar",
+    photo: "sajahan.jpg",
+    medium: "සිංහල මාධ්‍ය",
+    subject: "Maths",
+    schedule: "සෑම\u00A0සෙනසුරාදාම\u00A0(8:00 - 10:00)"
+  },
+
+  {
+    category: "10",
+    teacher: "Sajahan Kadar",
+    photo: "sajahan.jpg",
+    medium: "සිංහල මාධ්‍ය",
+    subject: "Maths",
+    schedule: "සෑම\u00A0සෙනසුරාදාම\u00A0(10:00 - 12:00)"
+  },
+
+
+
+  //  M. Ruvin Chamalka
+  {
+    category: "11",
+    teacher: " M. Ruvin Chamalka",
+    photo: "ruvin.jpg",
+    medium: "සිංහල මාධ්‍ය",
+    subject: "History ",
+    schedule: "සෑම\u00A0 බ්‍රහස්පතින්දාම\u00A0(16:00 - 18:00)"
+  },
+
+
+  
+  //Vijith 
+  {
+    category: "7",
+    teacher: "Vijith Dewage",
+    photo: "vijitha.jpg",
+    medium: "සිංහල මාධ්‍ය",
+    subject: "Science",
+    schedule: "සෑම\u00A0 ඉරිදාම\u00A0(14:00 - 16:00)"
+  },
+
+  {
+    category: "8",
+    teacher: "Vijith Dewage",
+    photo: "vijitha.jpg",
+    medium: "සිංහල මාධ්‍ය",
+    subject: "Science",
+    schedule: "සෑම\u00A0 ඉරිදාම\u00A0(16:00 - 18:00)"
+  },
+
+
+  {
+    category: "9",
+    teacher: "Vijith Dewage",
+    photo: "vijitha.jpg",
+    medium: "සිංහල මාධ්‍ය",
+    subject: "Science",
+    schedule: "සෑම\u00A0 ඉරිදාම\u00A0(18:30 - 20:30)"
+  },
+
+ 
+];
+
+function saRenderTimetable() {
+  const selectEl = document.getElementById("saGradeSelect");
+  const gridEl = document.getElementById("saTimetableGrid");
+  if (!selectEl || !gridEl) return;
+
+  const selectedCategory = selectEl.value;
+  const filteredItems = saTimetableData.filter(function (item) {
+    if (Array.isArray(item.category)) {
+      return item.category.includes(selectedCategory);
+    }
+    return item.category === selectedCategory;
+  });
+
+  if (filteredItems.length === 0) {
+    gridEl.innerHTML = '<div class="sa-tt-empty">මෙම කාණ්ඩය සඳහා දැනට කාලසටහන් ඇතුළත් කර නොමැත.</div>';
+    return;
+  }
+
+  gridEl.innerHTML = filteredItems
+    .map(function (item) {
+      const isEnglish = item.medium.toLowerCase().includes("english");
+      const badgeClass = isEnglish ? "sa-medium-en" : "sa-medium-si";
+
+      return (
+        '<div class="sa-tt-card">' +
+          '<div class="sa-tt-card-top">' +
+            '<div class="sa-tt-teacher-info">' +
+              '<img src="' + item.photo + '" alt="' + item.teacher + '" class="sa-tt-photo">' +
+              '<h3 class="sa-tt-teacher-name">' + item.teacher + '</h3>' +
+            '</div>' +
+            '<span class="sa-tt-medium-badge ' + badgeClass + '">' + item.medium + '</span>' +
+          '</div>' +
+          '<div class="sa-tt-details">' +
+            '<p class="sa-tt-subject">' + item.subject + '</p>' +
+            '<p class="sa-tt-schedule">' + item.schedule + '</p>' +
+          '</div>' +
+        '</div>'
+      );
+    })
+    .join("");
+}
+
+document.addEventListener("DOMContentLoaded", function () { 
+  saRenderTimetable(); 
+});
+
+
+//register form
+function saSendToWhatsApp(event) {
+  event.preventDefault();
+
+  const nameInput = document.getElementById("saStudentName");
+  const gradeInput = document.getElementById("saStudentGrade");
+  const subjectsInput = document.getElementById("saSubjects");
+
+  if (!nameInput || !gradeInput || !subjectsInput) return;
+
+  const studentName = nameInput.value.trim();
+  const studentGrade = gradeInput.value.trim();
+  const subjects = subjectsInput.value.trim();
+
+  if (!studentName || !studentGrade || !subjects) return;
+
+  const whatsappNumber = "94765350356";
+
+  const message =
+    "*Success Academy - Student Registration*\n\n" +
+    "*ළමයාගේ නම:* " + studentName + "\n" +
+    "*ශ්‍රේණිය:* " + studentGrade + "\n" +
+    "*සම්බන්ධ වීමට අදහස් කරන විෂයන්:* " + subjects;
+
+  const waUrl = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(message);
+  window.open(waUrl, "_blank", "noopener,noreferrer");
+}
+
+
+</script>
+</body>
+</html>
