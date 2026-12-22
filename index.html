@@ -1132,6 +1132,21 @@
 }
 
 
+/* count funtion */
+.sa-visit-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #0d0d0d;
+  color: #8a8a8a;
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid #222222;
+  opacity: 0.35;
+}
+
+
 
 
   </style>
@@ -1261,7 +1276,7 @@
 
         <div class="sa-lms-actions sa-scroll-reveal">
           <a
-            href="https://successbollatha.itsignaturelanka.com/home.php"
+            href="https://lms.itsignature.lk/"
             target="_blank"
             rel="noopener noreferrer"
             class="sa-lms-btn-primary"
@@ -1448,6 +1463,10 @@
       <span class="sa-ft-divider">|</span>
       <a href="tel:0781227941" class="sa-ft-phone">0781227941</a>
     </div>
+
+    <div id="sa-admin-visit" class="sa-visit-box" aria-hidden="true">
+  visit <span id="saVisitCount">0</span>
+</div>
 
   </div>
 </footer>
@@ -1913,7 +1932,7 @@ const saTimetableData = [
   },
 
   {
-    category: "Primary",
+    category: "Primary", 
     teacher: "Vishava Sadasahani",
     photo: "vishva.jpg",
     medium: "සිංහල මාධ්‍ය",
@@ -2052,6 +2071,56 @@ function saSendToWhatsApp(event) {
   const waUrl = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(message);
   window.open(waUrl, "_blank", "noopener,noreferrer");
 }
+
+//count funtion
+(function () {
+  const countEl = document.getElementById("saVisitCount");
+  if (!countEl) return;
+
+  const COUNTER_URL = ""; // Apps Script / API endpoint (expects { userKey, count })
+  const STORAGE_COUNT_KEY = "sa_visit_total_cache";
+  const STORAGE_USER_KEY = "sa_visit_user_counted";
+
+  // Google Sign-In / auth වලින් එන unique key එක (නැත්නම් empty)
+  const googleUserKey = window.SA_GOOGLE_USER_KEY || "";
+
+  const cached = Number(localStorage.getItem(STORAGE_COUNT_KEY) || "0");
+  countEl.textContent = String(cached);
+
+  if (!COUNTER_URL) {
+    if (!localStorage.getItem(STORAGE_USER_KEY)) {
+      const next = cached + 1;
+      localStorage.setItem(STORAGE_COUNT_KEY, String(next));
+      localStorage.setItem(STORAGE_USER_KEY, "1");
+      countEl.textContent = String(next);
+    }
+    return;
+  }
+
+  const alreadyLocal = Boolean(localStorage.getItem(STORAGE_USER_KEY));
+  const payload = googleUserKey
+    ? { userKey: googleUserKey, oncePerUser: true }
+    : { oncePerUser: !alreadyLocal };
+
+  fetch(COUNTER_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+    cache: "no-store",
+  })
+    .then((r) => (r.ok ? r.json() : Promise.reject()))
+    .then((data) => {
+      if (typeof data.count === "number") {
+        localStorage.setItem(STORAGE_COUNT_KEY, String(data.count));
+        countEl.textContent = String(data.count);
+      }
+      if (data.counted || googleUserKey) {
+        localStorage.setItem(STORAGE_USER_KEY, "1");
+      }
+    })
+    .catch(() => {});
+})();
+
 
 
 </script>
