@@ -1299,7 +1299,7 @@
             පෙර පාසලේ සිට උසස් පෙළ දක්වා සිසුන්ට අධ්‍යයන කටයුතු පහසු කරන නිල LMS පිටුව.
           </p>
           <div class="sa-lms-url-pill">
-            successbollatha.itsignaturelanka.com
+            https://lms.itsignature.lk
           </div>
         </div>
       </div>
@@ -1619,7 +1619,7 @@ const saTimetableData = [
     category: "Primary",
     teacher: "Amila Channa", 
     photo: "amila.jpg",
-    medium: "සිංහල මාධ්‍ය",
+    medium: "",
     subject: "ICT (Primary)",
     schedule: "සෑම\u00A0 අගහරුවාදාම\u00A0(ප.ව 3:45 - 5:45)"
   },
@@ -1628,7 +1628,7 @@ const saTimetableData = [
     category: "9",
     teacher: "Amila Channa",
     photo: "amila.jpg",
-    medium: "සිංහල මාධ්‍ය",
+    medium: "",
     subject: "ICT ",
     schedule: "සෑම\u00A0 බදාදාම\u00A0(ප.ව 6:30 - 8:30)"
   },
@@ -1637,7 +1637,7 @@ const saTimetableData = [
     category: "10",
     teacher: "Amila Channa",
     photo: "amila.jpg",
-    medium: "සිංහල මාධ්‍ය",
+    medium: "",
     subject: "ICT ",
     schedule: "සෑම\u00A0 බ්‍රහස්පතින්දාම\u00A0(19:00 - 21:00)"
   },
@@ -1655,7 +1655,7 @@ const saTimetableData = [
     category: "6",
     teacher: "Amila Channa",
     photo: "amila.jpg",
-    medium: "සිංහල මාධ්‍ය",
+    medium: "",
     subject: "ICT ",
     schedule: "සෑම\u00A0 සෙනසුරාදාම\u00A0(ප.ව 4:00 - 6:00)"
   },
@@ -1664,7 +1664,7 @@ const saTimetableData = [
     category: "7",
     teacher: "Amila Channa",
     photo: "amila.jpg",
-    medium: "සිංහල මාධ්‍ය",
+    medium: "",
     subject: "ICT ",
     schedule: "සෑම\u00A0 සෙනසුරාදාම\u00A0(ප.ව 6:30 - 8:30)"
   },
@@ -2077,50 +2077,33 @@ function saSendToWhatsApp(event) {
   const countEl = document.getElementById("saVisitCount");
   if (!countEl) return;
 
-  const COUNTER_URL = ""; // Apps Script / API endpoint (expects { userKey, count })
-  const STORAGE_COUNT_KEY = "sa_visit_total_cache";
-  const STORAGE_USER_KEY = "sa_visit_user_counted";
+  const COUNTER_URL = "https://script.google.com/macros/s/AKfycbwyDNq0cgwuHvkEBSGRapSVJSkaY2o9N6jczlUi2ekM1-twhqrH4soX3QKJQYcDX63ZPw/exec"; // උදා: https://script.google.com/macros/s/.../exec
+  const CACHE_KEY = "sa_visit_total_cache";
 
-  // Google Sign-In / auth වලින් එන unique key එක (නැත්නම් empty)
-  const googleUserKey = window.SA_GOOGLE_USER_KEY || "";
-
-  const cached = Number(localStorage.getItem(STORAGE_COUNT_KEY) || "0");
+  // 1. මුලින්ම cached total එක පෙන්වන්න (නැත්නම් 0)
+  const cached = Number(localStorage.getItem(CACHE_KEY) || "0");
   countEl.textContent = String(cached);
 
-  if (!COUNTER_URL) {
-    if (!localStorage.getItem(STORAGE_USER_KEY)) {
-      const next = cached + 1;
-      localStorage.setItem(STORAGE_COUNT_KEY, String(next));
-      localStorage.setItem(STORAGE_USER_KEY, "1");
-      countEl.textContent = String(next);
-    }
-    return;
-  }
+  // 2. Google Sign-In callback එකෙන් මේ function එකට credential token එක යවන්න
+  window.saHandleGoogleLogin = function (response) {
+    if (!response || !response.credential || !COUNTER_URL) return;
 
-  const alreadyLocal = Boolean(localStorage.getItem(STORAGE_USER_KEY));
-  const payload = googleUserKey
-    ? { userKey: googleUserKey, oncePerUser: true }
-    : { oncePerUser: !alreadyLocal };
-
-  fetch(COUNTER_URL, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
-    cache: "no-store",
-  })
-    .then((r) => (r.ok ? r.json() : Promise.reject()))
-    .then((data) => {
-      if (typeof data.count === "number") {
-        localStorage.setItem(STORAGE_COUNT_KEY, String(data.count));
-        countEl.textContent = String(data.count);
-      }
-      if (data.counted || googleUserKey) {
-        localStorage.setItem(STORAGE_USER_KEY, "1");
-      }
+    fetch(COUNTER_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" }, // Apps Script CORS safe
+      body: JSON.stringify({ idToken: response.credential }),
+      cache: "no-store",
     })
-    .catch(() => {});
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((data) => {
+        if (typeof data.count === "number") {
+          localStorage.setItem(CACHE_KEY, String(data.count));
+          countEl.textContent = String(data.count);
+        }
+      })
+      .catch(() => {});
+  };
 })();
-
 
 
 </script>
