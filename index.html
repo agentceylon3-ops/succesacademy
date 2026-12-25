@@ -2072,39 +2072,72 @@ function saSendToWhatsApp(event) {
   window.open(waUrl, "_blank", "noopener,noreferrer");
 }
 
-//count funtion
+// count function
 (function () {
   const countEl = document.getElementById("saVisitCount");
-  if (!countEl) return;
+  if (!countEl) {
+    console.warn("saVisitCount element not found");
+    return;
+  }
 
-  const COUNTER_URL = "https://script.google.com/macros/s/AKfycbwyDNq0cgwuHvkEBSGRapSVJSkaY2o9N6jczlUi2ekM1-twhqrH4soX3QKJQYcDX63ZPw/exec"; // උදා: https://script.google.com/macros/s/.../exec
+  const COUNTER_URL =
+    "https://script.google.com/macros/s/AKfycbwyDNq0cgwuHvkEBSGRapSVJSkaY2o9N6jczlUi2ekM1-twhqrH4soX3QKJQYcDX63ZPw/exec";
   const CACHE_KEY = "sa_visit_total_cache";
 
-  // 1. මුලින්ම cached total එක පෙන්වන්න (නැත්නම් 0)
-  const cached = Number(localStorage.getItem(CACHE_KEY) || "0");
-  countEl.textContent = String(cached);
+  function renderCount(value) {
+    const num = Number(value);
+    if (!Number.isNaN(num)) {
+      countEl.textContent = String(num);
+      localStorage.setItem(CACHE_KEY, String(num));
+    }
+  }
 
-  // 2. Google Sign-In callback එකෙන් මේ function එකට credential token එක යවන්න
+  // 1. Cached total එක පෙන්වන්න
+  const cached = localStorage.getItem(CACHE_KEY);
+  if (cached !== null) {
+    renderCount(cached);
+  }
+
+  // 2. Page load වෙද්දී latest total count එක ගන්න (GET)
+  fetch(COUNTER_URL, { cache: "no-store" })
+    .then((r) => {
+      if (!r.ok) throw new Error("GET HTTP " + r.status);
+      return r.json();
+    })
+    .then((data) => {
+      console.log("Counter GET:", data);
+      if (data && typeof data.count === "number") {
+        renderCount(data.count);
+      }
+    })
+    .catch((err) => console.error("Counter GET failed:", err));
+
+  // 3. Google Sign-In callback එකෙන් unique account එක record කරන්න (POST)
   window.saHandleGoogleLogin = function (response) {
-    if (!response || !response.credential || !COUNTER_URL) return;
+    if (!response || !response.credential || !COUNTER_URL) {
+      console.warn("Missing Google credential or COUNTER_URL");
+      return;
+    }
 
     fetch(COUNTER_URL, {
       method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" }, // Apps Script CORS safe
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify({ idToken: response.credential }),
       cache: "no-store",
     })
-      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((r) => {
+        if (!r.ok) throw new Error("POST HTTP " + r.status);
+        return r.json();
+      })
       .then((data) => {
-        if (typeof data.count === "number") {
-          localStorage.setItem(CACHE_KEY, String(data.count));
-          countEl.textContent = String(data.count);
+        console.log("Counter POST:", data);
+        if (data && typeof data.count === "number") {
+          renderCount(data.count);
         }
       })
-      .catch(() => {});
+      .catch((err) => console.error("Counter POST failed:", err));
   };
-})();
-
+})(); 
 
 </script>
 </body>
